@@ -1,0 +1,12 @@
+{
+  "ignorePatterns": [
+    { "pattern": "^https://contoso" },
+    { "pattern": "^https://localhost" },
+    { "pattern": "^http://localhost" },
+    { "pattern": "example.com" }
+  ],
+  "timeout": "20s",
+  "retryOn429": true,
+  "retryCount": 3,
+  "aliveStatusCodes": [200, 206, 301, 302, 308]
+}

@@ -1,0 +1,66 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Approval request",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "${requestTitle}",
+      "wrap": true,
+      "spacing": "None",
+      "isSubtle": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        {
+          "title": "Requested by",
+          "value": "${requestedBy}"
+        },
+        {
+          "title": "Item",
+          "value": "${itemName}"
+        },
+        {
+          "title": "Amount",
+          "value": "${amount}"
+        },
+        {
+          "title": "Submitted",
+          "value": "${submittedDate}"
+        }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "rejectReason",
+      "placeholder": "Required if you reject \u2014 explain why",
+      "isMultiline": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Approve",
+      "style": "positive",
+      "data": {
+        "action": "approve"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Reject",
+      "style": "destructive",
+      "data": {
+        "action": "reject"
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "warning",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "Reminder: approval pending",
+          "weight": "Bolder",
+          "size": "Medium",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "${requestTitle} has been waiting for ${hoursWaiting} hours.",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        {
+          "title": "Original approver",
+          "value": "${originalApprover}"
+        },
+        {
+          "title": "Requested by",
+          "value": "${requestedBy}"
+        },
+        {
+          "title": "Due",
+          "value": "${dueDate}"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Approve now",
+      "style": "positive",
+      "data": {
+        "action": "approve"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Reject",
+      "style": "destructive",
+      "data": {
+        "action": "reject"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Escalate to backup approver",
+      "data": {
+        "action": "escalate"
+      }
+    }
+  ]
+}

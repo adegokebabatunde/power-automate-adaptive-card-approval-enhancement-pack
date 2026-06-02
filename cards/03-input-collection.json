@@ -1,0 +1,67 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Approve and set terms",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "${requestTitle}",
+      "wrap": true,
+      "isSubtle": true
+    },
+    {
+      "type": "Input.Number",
+      "id": "approvedAmount",
+      "label": "Approved amount",
+      "placeholder": "0.00"
+    },
+    {
+      "type": "Input.Date",
+      "id": "effectiveDate",
+      "label": "Effective date"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "budgetCode",
+      "label": "Budget code",
+      "style": "compact",
+      "choices": [
+        {
+          "title": "Operations",
+          "value": "OPS"
+        },
+        {
+          "title": "Marketing",
+          "value": "MKT"
+        },
+        {
+          "title": "Capital",
+          "value": "CAP"
+        }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "approverComment",
+      "label": "Comment",
+      "isMultiline": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Submit decision",
+      "style": "positive",
+      "data": {
+        "action": "submit_with_input"
+      }
+    }
+  ]
+}
