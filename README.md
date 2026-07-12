@@ -111,7 +111,7 @@ power-automate-adaptive-card-approval-enhancement-pack/
 - A Dataverse-backed audit pattern for approval history
 - A localized (French/English) card variant set
 
-## MVP contribution relevance
+## Contribution relevance
 
 This repository is a reusable, public artifact in the **Business Applications**
 category. It extends an existing, already-published approval template into a
